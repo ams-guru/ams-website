@@ -40,6 +40,27 @@ const subjects = [
   },
 ]
 
+// CONSISTENT ARROW ICON
+function ArrowIcon({ className = '' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M5 19L19 5M8 5H19V16"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 function StatementStrip() {
   return (
     <section className="intro-strip">
@@ -55,6 +76,7 @@ function App() {
   return (
     <div className="website">
 
+      {/* NAVIGATION */}
       <nav className="navbar">
         <a href="#home" className="logo">
           <img
@@ -75,14 +97,17 @@ function App() {
         </div>
 
         <a href="#contact" className="nav-button">
-          Enquire Now ↗
+          Enquire Now
+          <ArrowIcon className="button-arrow" />
         </a>
       </nav>
 
       <main>
+
         {/* HOME */}
         <section className="hero" id="home">
           <div className="hero-content">
+
             <span className="eyebrow">
               <span className="eyebrow-dot"></span>
               LEARNING WITH PURPOSE. GROWING WITH CONFIDENCE.
@@ -101,12 +126,17 @@ function App() {
             </p>
 
             <div className="hero-actions">
+
               <a href="#subjects" className="primary-button">
-                Explore our programmes <span>↗</span>
+                Explore our programmes
+                <ArrowIcon className="button-arrow" />
               </a>
+
               <a href="#about" className="secondary-button">
-                Discover AMS →
+                Discover AMS
+                <ArrowIcon className="button-arrow" />
               </a>
+
             </div>
 
             <div className="hero-note">
@@ -131,8 +161,10 @@ function App() {
 
         {/* PAGE 01 — ABOUT AMS */}
         <section className="about-section" id="about">
+
           <div className="section-heading">
             <span className="section-label">01 — WHO WE ARE</span>
+
             <h2>
               We don't teach to the limits.
               <span> We teach beyond them.</span>
@@ -140,18 +172,23 @@ function App() {
           </div>
 
           <div className="about-content">
+
             <p>
               Amalgamated Minds of Science is a tutoring initiative committed
               to helping learners develop the knowledge, confidence and
               academic discipline needed to reach their potential.
             </p>
+
             <p>
               We bring together dedicated tutors and structured learning
               experiences to make quality academic support more accessible.
             </p>
+
             <a href="#team" className="text-link">
-              Get to know AMS →
+              Get to know AMS
+              <ArrowIcon className="button-arrow" />
             </a>
+
           </div>
         </section>
 
@@ -159,11 +196,13 @@ function App() {
 
         {/* PAGE 02 — WHAT WE OFFER */}
         <section className="subjects-section" id="subjects">
+
           <div className="subjects-heading">
             <div>
               <span className="section-label">02 — WHAT WE OFFER</span>
               <h2>Knowledge across disciplines.</h2>
             </div>
+
             <p>
               From academic instruction to future-focused guidance,
               we provide learners with support that extends beyond the classroom.
@@ -177,26 +216,40 @@ function App() {
           </div>
 
           <div className="subject-grid">
+
             {subjects.map((subject) => (
               <article className="subject-card" key={subject.number}>
-                <div className="subject-number">{subject.number}</div>
+
+                <div className="subject-number">
+                  {subject.number}
+                </div>
+
                 <div>
-                  <span className="subject-grade">{subject.grades}</span>
+                  <span className="subject-grade">
+                    {subject.grades}
+                  </span>
+
                   <h3>{subject.name}</h3>
+
                   <p>{subject.description}</p>
                 </div>
+
                 <a
                   href="#contact"
+                  className="subject-link"
                   aria-label={`Enquire about ${subject.name}`}
                 >
-                  ↗
+                  <ArrowIcon className="card-arrow" />
                 </a>
+
               </article>
             ))}
+
           </div>
 
           {/* ADDITIONAL SERVICES */}
           <div className="additional-services">
+
             <div className="offer-subheading">
               <h3>Beyond the Classroom</h3>
               <p>
@@ -205,23 +258,38 @@ function App() {
             </div>
 
             <div className="support-grid">
+
               <article className="support-card">
+
                 <div className="support-number">01</div>
+
                 <div>
                   <h3>Career Guidance</h3>
+
                   <p>
                     We help learners explore career interests, understand
                     available career pathways and identify opportunities
                     aligned with their strengths, interests and aspirations.
                   </p>
                 </div>
-                <a href="#contact" aria-label="Enquire about career guidance">↗</a>
+
+                <a
+                  href="#contact"
+                  className="support-link"
+                  aria-label="Enquire about career guidance"
+                >
+                  <ArrowIcon className="card-arrow" />
+                </a>
+
               </article>
 
               <article className="support-card">
+
                 <div className="support-number">02</div>
+
                 <div>
                   <h3>University Application Assistance</h3>
+
                   <p>
                     We guide prospective students through the university
                     application process, including identifying suitable
@@ -229,8 +297,17 @@ function App() {
                     requirements and preparing applications.
                   </p>
                 </div>
-                <a href="#contact" aria-label="Enquire about university application assistance">↗</a>
+
+                <a
+                  href="#contact"
+                  className="support-link"
+                  aria-label="Enquire about university application assistance"
+                >
+                  <ArrowIcon className="card-arrow" />
+                </a>
+
               </article>
+
             </div>
           </div>
         </section>
@@ -260,6 +337,7 @@ function App() {
 
             {/* LEBOHANG */}
             <article className="team-card">
+
               <span className="team-number">01 / LEADERSHIP</span>
 
               <div className="team-card-content">
@@ -277,10 +355,12 @@ function App() {
                   standards and educational vision are upheld.
                 </p>
               </div>
+
             </article>
 
             {/* NKOSINATHI */}
             <article className="team-card">
+
               <span className="team-number">02 / LEADERSHIP</span>
 
               <div className="team-card-content">
@@ -298,10 +378,12 @@ function App() {
                   high standards of academic instruction.
                 </p>
               </div>
+
             </article>
 
             {/* BUHLE */}
             <article className="team-card">
+
               <span className="team-number">03 / OPERATIONS</span>
 
               <div className="team-card-content">
@@ -319,13 +401,17 @@ function App() {
                   and that learners receive organised academic support.
                 </p>
               </div>
+
             </article>
 
           </div>
 
           {/* OUR WIDER TUTORING TEAM */}
           <div className="team-footer">
-            <span className="team-number">OUR WIDER TUTORING NETWORK</span>
+
+            <span className="team-number">
+              OUR WIDER TUTORING NETWORK
+            </span>
 
             <h3>Many minds. One shared purpose.</h3>
 
@@ -336,14 +422,15 @@ function App() {
               teaching experience and a shared passion for helping
               learners achieve academic excellence.
             </p>
-          </div>
 
+          </div>
         </section>
 
         <StatementStrip />
 
         {/* PAGE 04 — GET IN TOUCH */}
         <section className="contact-section" id="contact">
+
           <span className="section-label">04 — GET IN TOUCH</span>
 
           <h2>
@@ -358,15 +445,19 @@ function App() {
           </p>
 
           <div className="contact-options-wrapper">
+
             <details className="contact-dropdown">
+
               <summary className="primary-button">
-                Get in Touch <span>＋</span>
+                Get in Touch
+                <span className="contact-plus">＋</span>
               </summary>
 
               <div className="contact-options">
 
                 {/* EMAIL */}
                 <a href="mailto:amalgamatedmindsofsceince@gmaiil.com">
+
                   <span className="contact-option-number">01</span>
 
                   <span>
@@ -374,7 +465,8 @@ function App() {
                     <small>Send us an email</small>
                   </span>
 
-                  <span className="contact-arrow">↗</span>
+                  <ArrowIcon className="contact-arrow" />
+
                 </a>
 
                 {/* WHATSAPP */}
@@ -383,6 +475,7 @@ function App() {
                   target="_blank"
                   rel="noreferrer"
                 >
+
                   <span className="contact-option-number">02</span>
 
                   <span>
@@ -390,11 +483,13 @@ function App() {
                     <small>Chat with our team</small>
                   </span>
 
-                  <span className="contact-arrow">↗</span>
+                  <ArrowIcon className="contact-arrow" />
+
                 </a>
 
                 {/* CALL */}
                 <a href="tel:+27683133007">
+
                   <span className="contact-option-number">03</span>
 
                   <span>
@@ -402,29 +497,39 @@ function App() {
                     <small>Speak to our team</small>
                   </span>
 
-                  <span className="contact-arrow">↗</span>
+                  <ArrowIcon className="contact-arrow" />
+
                 </a>
 
               </div>
             </details>
+
           </div>
         </section>
+
       </main>
 
+      {/* FOOTER */}
       <footer className="footer">
+
         <a href="#home" className="logo footer-logo">
           <img
             src="/ams-logo.png"
             alt="Amalgamated Minds of Science"
             className="logo-image"
           />
+
           <span className="logo-name">
             AMALGAMATED MINDS OF SCIENCE
           </span>
         </a>
 
         <p>Empowering minds. Building futures.</p>
-        <span>© {new Date().getFullYear()} AMS. All rights reserved.</span>
+
+        <span>
+          © {new Date().getFullYear()} AMS. All rights reserved.
+        </span>
+
       </footer>
 
     </div>
