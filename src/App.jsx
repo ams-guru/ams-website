@@ -1,5 +1,6 @@
 
 import './App.css'
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
 
 const subjects = [
   {
@@ -40,7 +41,6 @@ const subjects = [
   },
 ]
 
-// CONSISTENT ARROW ICON
 function ArrowIcon({ className = '' }) {
   return (
     <svg
@@ -61,6 +61,462 @@ function ArrowIcon({ className = '' }) {
   )
 }
 
+function Navbar() {
+  return (
+    <nav className="navbar">
+      <Link to="/" className="logo">
+        <img
+          src="/ams-logo.png"
+          alt="Amalgamated Minds of Science"
+          className="logo-image"
+        />
+        <span className="logo-name">
+          AMALGAMATED MINDS OF SCIENCE
+        </span>
+      </Link>
+
+      <div className="nav-links">
+        <Link to="/">Home</Link>
+        <Link to="/programmes">Our Programmes</Link>
+        <Link to="/about">About AMS</Link>
+        <Link to="/beyond-academics">Beyond Academics</Link>
+        <Link to="/contact">Contact Us</Link>
+      </div>
+
+      <Link to="/contact" className="nav-button">
+        Enquire Now
+        <ArrowIcon className="button-arrow" />
+      </Link>
+    </nav>
+  )
+}
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <Link to="/" className="logo footer-logo">
+        <img
+          src="/ams-logo.png"
+          alt="Amalgamated Minds of Science"
+          className="logo-image"
+        />
+
+        <span className="logo-name">
+          AMALGAMATED MINDS OF SCIENCE
+        </span>
+      </Link>
+
+      <p>Empowering minds. Building futures.</p>
+
+      <span>
+        © {new Date().getFullYear()} AMS. All rights reserved.
+      </span>
+    </footer>
+  )
+}
+
+// HOME PAGE
+function Home() {
+  return (
+    <main>
+      <section className="hero">
+        <div className="hero-content">
+          <span className="eyebrow">
+            <span className="eyebrow-dot"></span>
+            LEARNING WITH PURPOSE. GROWING WITH CONFIDENCE.
+          </span>
+
+          <h1>
+            Unlocking potential.
+            <br />
+            <span>Building futures.</span>
+          </h1>
+
+          <p className="hero-description">
+            At AMS, we believe every learner has the potential to excel.
+            Through personalised tutoring, dedicated educators and a
+            commitment to excellence, we make meaningful learning possible.
+          </p>
+
+          <div className="hero-actions">
+            <Link to="/programmes" className="primary-button">
+              Explore our programmes
+              <ArrowIcon className="button-arrow" />
+            </Link>
+
+            <Link to="/about" className="secondary-button">
+              Discover AMS
+              <ArrowIcon className="button-arrow" />
+            </Link>
+          </div>
+
+          <div className="hero-note">
+            <span className="note-line"></span>
+            EMPOWERING THE NEXT GENERATION THROUGH EDUCATION.
+          </div>
+        </div>
+
+        <div className="hero-visual">
+          <div className="visual-center">
+            <img
+              src="/ams-logo.png"
+              alt="AMS scientific brain and atom logo"
+              className="hero-logo"
+            />
+            <p className="hero-tagline">EST. 2025</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  )
+}
+
+// OUR PROGRAMMES PAGE
+function Programmes() {
+  return (
+    <main>
+      <section className="subjects-section">
+        <div className="subjects-heading">
+          <div>
+            <span className="section-label">01 — WHAT WE OFFER</span>
+            <h2>Knowledge across disciplines.</h2>
+          </div>
+
+          <p>
+            We provide structured academic tutoring across a range of
+            disciplines, helping learners strengthen their understanding
+            and develop the confidence to excel.
+          </p>
+        </div>
+
+        <div className="offer-subheading">
+          <h3>Academic Tutoring</h3>
+          <p>Six disciplines. One commitment to academic excellence.</p>
+        </div>
+
+        <div className="subject-grid">
+          {subjects.map((subject) => (
+            <article className="subject-card" key={subject.number}>
+              <div className="subject-number">
+                {subject.number}
+              </div>
+
+              <div>
+                <span className="subject-grade">
+                  {subject.grades}
+                </span>
+
+                <h3>{subject.name}</h3>
+
+                <p>{subject.description}</p>
+              </div>
+
+              <Link
+                to="/contact"
+                className="subject-link"
+                aria-label={`Enquire about ${subject.name}`}
+              >
+                <ArrowIcon className="card-arrow" />
+              </Link>
+            </article>
+          ))}
+        </div>
+
+        <div className="additional-services">
+          <div className="offer-subheading">
+            <h3>Looking beyond the classroom?</h3>
+            <p>
+              We also provide guidance to help learners make informed
+              decisions about their future.
+            </p>
+          </div>
+
+          <Link to="/beyond-academics" className="text-link">
+            Explore Beyond Academics
+            <ArrowIcon className="button-arrow" />
+          </Link>
+        </div>
+      </section>
+    </main>
+  )
+}
+
+// ABOUT AMS PAGE
+function About() {
+  return (
+    <main>
+      <section className="about-section">
+        <div className="section-heading">
+          <span className="section-label">02 — WHO WE ARE</span>
+
+          <h2>
+            We don't teach to the limits.
+            <span> We teach beyond them.</span>
+          </h2>
+        </div>
+
+        <div className="about-content">
+          <p>
+            Amalgamated Minds of Science is a tutoring initiative committed
+            to helping learners develop the knowledge, confidence and
+            academic discipline needed to reach their potential.
+          </p>
+
+          <p>
+            We bring together dedicated tutors and structured learning
+            experiences to make quality academic support more accessible.
+          </p>
+        </div>
+      </section>
+
+      <StatementStrip />
+
+      <section className="team-section">
+        <div className="team-heading">
+          <span className="section-label">03 — LEADERSHIP & OPERATIONS</span>
+
+          <h2>
+            The people behind
+            <br />
+            <span>the AMS vision.</span>
+          </h2>
+
+          <p>
+            Our leadership team brings together academic direction,
+            operational coordination and a shared commitment to
+            delivering meaningful educational support.
+          </p>
+        </div>
+
+        <div className="team-grid">
+          <article className="team-card">
+            <span className="team-number"> LEADERSHIP</span>
+
+            <div className="team-card-content">
+              <h3>Lebohang Koetle</h3>
+
+              <span className="team-role">
+                Co-founder & Managing Tutor
+              </span>
+
+              <p>
+                Oversees the overall direction and management of AMS,
+                including academic planning, programme development
+                and teaching. Leads Mathematics, Physical Sciences
+                and Economics, while ensuring that our academic
+                standards and educational vision are upheld.
+              </p>
+            </div>
+          </article>
+
+          <article className="team-card">
+            <span className="team-number"> LEADERSHIP</span>
+
+            <div className="team-card-content">
+              <h3>Nkosinathi Kgotleng</h3>
+
+              <span className="team-role">
+                Co-founder & Senior Tutor
+              </span>
+
+              <p>
+                Oversees senior tutoring and contributes to academic
+                planning, subject delivery and learner development.
+                Leads Mathematics and Life Sciences, supporting
+                effective teaching practices and maintaining
+                high standards of academic instruction.
+              </p>
+            </div>
+          </article>
+
+          <article className="team-card">
+            <span className="team-number">OPERATIONS</span>
+
+            <div className="team-card-content">
+              <h3>Buhle Dintsi</h3>
+
+              <span className="team-role">
+                Academic Operations Coordinator
+              </span>
+
+              <p>
+                Coordinates the day-to-day academic operations of AMS,
+                including tutor and learner communication, scheduling,
+                class coordination and administrative support.
+                Helps ensure that learning activities run smoothly
+                and that learners receive organised academic support.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div className="team-footer">
+          <span className="team-number">
+            OUR WIDER TUTORING NETWORK
+          </span>
+
+          <h3>Many minds. One shared purpose.</h3>
+
+          <p>
+            Beyond our leadership and operations team, AMS works with
+            a wide range of dedicated tutors across different academic
+            disciplines. Together, they bring diverse knowledge,
+            teaching experience and a shared passion for helping
+            learners achieve academic excellence.
+          </p>
+        </div>
+      </section>
+    </main>
+  )
+}
+
+// BEYOND ACADEMICS PAGE
+function BeyondAcademics() {
+  return (
+    <main>
+      <section className="subjects-section">
+        <div className="subjects-heading">
+          <div>
+            <span className="section-label">04 — BEYOND THE CLASSROOM</span>
+            <h2>Preparing learners for what comes next.</h2>
+          </div>
+
+          <p>
+            Education extends beyond academic performance.
+            We help learners think about their future, explore
+            opportunities and make informed decisions.
+          </p>
+        </div>
+
+        <div className="offer-subheading">
+          <h3>Guidance and Support</h3>
+          <p>
+            Practical guidance for the decisions that shape a learner's future.
+          </p>
+        </div>
+
+        <div className="support-grid">
+          <article className="support-card">
+            <div className="support-number">01</div>
+
+            <div>
+              <h3>Career Guidance</h3>
+
+              <p>
+                We help learners explore career interests, understand
+                available career pathways and identify opportunities
+                aligned with their strengths, interests and aspirations.
+              </p>
+            </div>
+
+            <Link
+              to="/contact"
+              className="support-link"
+              aria-label="Enquire about career guidance"
+            >
+              <ArrowIcon className="card-arrow" />
+            </Link>
+          </article>
+
+          <article className="support-card">
+            <div className="support-number">02</div>
+
+            <div>
+              <h3>University Application Assistance</h3>
+
+              <p>
+                We guide prospective students through the university
+                application process, including identifying suitable
+                institutions and programmes, understanding admission
+                requirements and preparing applications.
+              </p>
+            </div>
+
+            <Link
+              to="/contact"
+              className="support-link"
+              aria-label="Enquire about university application assistance"
+            >
+              <ArrowIcon className="card-arrow" />
+            </Link>
+          </article>
+        </div>
+      </section>
+    </main>
+  )
+}
+
+// CONTACT PAGE
+function Contact() {
+  return (
+    <main>
+      <section className="contact-section">
+        <span className="section-label">05 — GET IN TOUCH</span>
+
+        <h2>
+          Your academic journey
+          <br />
+          starts <span>here.</span>
+        </h2>
+
+        <p>
+          Have a question or ready to get started?
+          We'd love to hear from you.
+        </p>
+
+        <div className="contact-options-wrapper">
+          <details className="contact-dropdown">
+            <summary className="primary-button">
+              Get in Touch
+              <span className="contact-plus">＋</span>
+            </summary>
+
+            <div className="contact-options">
+              <a href="mailto:amalgamatedmindsofsceince@gmaiil.com">
+                <span className="contact-option-number">01</span>
+
+                <span>
+                  <strong>Email Us</strong>
+                  <small>Send us an email</small>
+                </span>
+
+                <ArrowIcon className="contact-arrow" />
+              </a>
+
+              <a
+                href="https://wa.me/27683133007"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="contact-option-number">02</span>
+
+                <span>
+                  <strong>WhatsApp Us</strong>
+                  <small>Chat with our team</small>
+                </span>
+
+                <ArrowIcon className="contact-arrow" />
+              </a>
+
+              <a href="tel:+27683133007">
+                <span className="contact-option-number">03</span>
+
+                <span>
+                  <strong>Call Us</strong>
+                  <small>Speak to our team</small>
+                </span>
+
+                <ArrowIcon className="contact-arrow" />
+              </a>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+  )
+}
+
+// STATEMENT STRIP — USED ON ABOUT AMS ONLY
 function StatementStrip() {
   return (
     <section className="intro-strip">
@@ -72,467 +528,24 @@ function StatementStrip() {
   )
 }
 
+// MAIN WEBSITE
 function App() {
   return (
-    <div className="website">
-
-      {/* NAVIGATION */}
-      <nav className="navbar">
-        <a href="#home" className="logo">
-          <img
-            src="/ams-logo.png"
-            alt="Amalgamated Minds of Science"
-            className="logo-image"
-          />
-          <span className="logo-name">
-            AMALGAMATED MINDS OF SCIENCE
-          </span>
-        </a>
-
-        <div className="nav-links">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#subjects">Subjects</a>
-          <a href="#team">Our Team</a>
-        </div>
-
-        <a href="#contact" className="nav-button">
-          Enquire Now
-          <ArrowIcon className="button-arrow" />
-        </a>
-      </nav>
-
-      <main>
-
-        {/* HOME */}
-        <section className="hero" id="home">
-          <div className="hero-content">
-
-            <span className="eyebrow">
-              <span className="eyebrow-dot"></span>
-              LEARNING WITH PURPOSE. GROWING WITH CONFIDENCE.
-            </span>
-
-            <h1>
-              Unlocking potential.
-              <br />
-              <span>Building futures.</span>
-            </h1>
-
-            <p className="hero-description">
-              At AMS, we believe every learner has the potential to excel.
-              Through personalised tutoring, dedicated educators and a
-              commitment to excellence, we make meaningful learning possible.
-            </p>
-
-            <div className="hero-actions">
-
-              <a href="#subjects" className="primary-button">
-                Explore our programmes
-                <ArrowIcon className="button-arrow" />
-              </a>
-
-              <a href="#about" className="secondary-button">
-                Discover AMS
-                <ArrowIcon className="button-arrow" />
-              </a>
-
-            </div>
-
-            <div className="hero-note">
-              <span className="note-line"></span>
-              EMPOWERING THE NEXT GENERATION THROUGH EDUCATION.
-            </div>
-          </div>
-
-          <div className="hero-visual">
-            <div className="visual-center">
-              <img
-                src="/ams-logo.png"
-                alt="AMS scientific brain and atom logo"
-                className="hero-logo"
-              />
-              <p className="hero-tagline">EST. 2025</p>
-            </div>
-          </div>
-        </section>
-
-        <StatementStrip />
-
-        {/* PAGE 01 — ABOUT AMS */}
-        <section className="about-section" id="about">
-
-          <div className="section-heading">
-            <span className="section-label">01 — WHO WE ARE</span>
-
-            <h2>
-              We don't teach to the limits.
-              <span> We teach beyond them.</span>
-            </h2>
-          </div>
-
-          <div className="about-content">
-
-            <p>
-              Amalgamated Minds of Science is a tutoring initiative committed
-              to helping learners develop the knowledge, confidence and
-              academic discipline needed to reach their potential.
-            </p>
-
-            <p>
-              We bring together dedicated tutors and structured learning
-              experiences to make quality academic support more accessible.
-            </p>
-
-            <a href="#team" className="text-link">
-              Get to know AMS
-              <ArrowIcon className="button-arrow" />
-            </a>
-
-          </div>
-        </section>
-
-        <StatementStrip />
-
-        {/* PAGE 02 — WHAT WE OFFER */}
-        <section className="subjects-section" id="subjects">
-
-          <div className="subjects-heading">
-            <div>
-              <span className="section-label">02 — WHAT WE OFFER</span>
-              <h2>Knowledge across disciplines.</h2>
-            </div>
-
-            <p>
-              From academic instruction to future-focused guidance,
-              we provide learners with support that extends beyond the classroom.
-            </p>
-          </div>
-
-          {/* ACADEMIC SUBJECTS */}
-          <div className="offer-subheading">
-            <h3>Academic Tutoring</h3>
-            <p>Six disciplines. One commitment to academic excellence.</p>
-          </div>
-
-          <div className="subject-grid">
-
-            {subjects.map((subject) => (
-              <article className="subject-card" key={subject.number}>
-
-                <div className="subject-number">
-                  {subject.number}
-                </div>
-
-                <div>
-                  <span className="subject-grade">
-                    {subject.grades}
-                  </span>
-
-                  <h3>{subject.name}</h3>
-
-                  <p>{subject.description}</p>
-                </div>
-
-                <a
-                  href="#contact"
-                  className="subject-link"
-                  aria-label={`Enquire about ${subject.name}`}
-                >
-                  <ArrowIcon className="card-arrow" />
-                </a>
-
-              </article>
-            ))}
-
-          </div>
-
-          {/* ADDITIONAL SERVICES */}
-          <div className="additional-services">
-
-            <div className="offer-subheading">
-              <h3>Beyond the Classroom</h3>
-              <p>
-                Guidance to help learners make informed decisions about their future.
-              </p>
-            </div>
-
-            <div className="support-grid">
-
-              <article className="support-card">
-
-                <div className="support-number">01</div>
-
-                <div>
-                  <h3>Career Guidance</h3>
-
-                  <p>
-                    We help learners explore career interests, understand
-                    available career pathways and identify opportunities
-                    aligned with their strengths, interests and aspirations.
-                  </p>
-                </div>
-
-                <a
-                  href="#contact"
-                  className="support-link"
-                  aria-label="Enquire about career guidance"
-                >
-                  <ArrowIcon className="card-arrow" />
-                </a>
-
-              </article>
-
-              <article className="support-card">
-
-                <div className="support-number">02</div>
-
-                <div>
-                  <h3>University Application Assistance</h3>
-
-                  <p>
-                    We guide prospective students through the university
-                    application process, including identifying suitable
-                    institutions and programmes, understanding admission
-                    requirements and preparing applications.
-                  </p>
-                </div>
-
-                <a
-                  href="#contact"
-                  className="support-link"
-                  aria-label="Enquire about university application assistance"
-                >
-                  <ArrowIcon className="card-arrow" />
-                </a>
-
-              </article>
-
-            </div>
-          </div>
-        </section>
-
-        <StatementStrip />
-
-        {/* PAGE 03 — LEADERSHIP & OPERATIONS */}
-        <section className="team-section" id="team">
-
-          <div className="team-heading">
-            <span className="section-label">03 — LEADERSHIP & OPERATIONS</span>
-
-            <h2>
-              The people behind
-              <br />
-              <span>the AMS vision.</span>
-            </h2>
-
-            <p>
-              Our leadership team brings together academic direction,
-              operational coordination and a shared commitment to
-              delivering meaningful educational support.
-            </p>
-          </div>
-
-          <div className="team-grid">
-
-            {/* LEBOHANG */}
-            <article className="team-card">
-
-              <span className="team-number">01 / LEADERSHIP</span>
-
-              <div className="team-card-content">
-                <h3>Lebohang Koetle</h3>
-
-                <span className="team-role">
-                  Co-founder & Managing Tutor
-                </span>
-
-                <p>
-                  Oversees the overall direction and management of AMS,
-                  including academic planning, programme development
-                  and teaching. Leads Mathematics, Physical Sciences
-                  and Economics, while ensuring that our academic
-                  standards and educational vision are upheld.
-                </p>
-              </div>
-
-            </article>
-
-            {/* NKOSINATHI */}
-            <article className="team-card">
-
-              <span className="team-number">02 / LEADERSHIP</span>
-
-              <div className="team-card-content">
-                <h3>Nkosinathi Kgotleng</h3>
-
-                <span className="team-role">
-                  Co-founder & Senior Tutor
-                </span>
-
-                <p>
-                  Oversees senior tutoring and contributes to academic
-                  planning, subject delivery and learner development.
-                  Leads Mathematics and Life Sciences, supporting
-                  effective teaching practices and maintaining
-                  high standards of academic instruction.
-                </p>
-              </div>
-
-            </article>
-
-            {/* BUHLE */}
-            <article className="team-card">
-
-              <span className="team-number">03 / OPERATIONS</span>
-
-              <div className="team-card-content">
-                <h3>Buhle Dintsi</h3>
-
-                <span className="team-role">
-                  Academic Operations Coordinator
-                </span>
-
-                <p>
-                  Coordinates the day-to-day academic operations of AMS,
-                  including tutor and learner communication, scheduling,
-                  class coordination and administrative support.
-                  Helps ensure that learning activities run smoothly
-                  and that learners receive organised academic support.
-                </p>
-              </div>
-
-            </article>
-
-          </div>
-
-          {/* OUR WIDER TUTORING TEAM */}
-          <div className="team-footer">
-
-            <span className="team-number">
-              OUR WIDER TUTORING NETWORK
-            </span>
-
-            <h3>Many minds. One shared purpose.</h3>
-
-            <p>
-              Beyond our leadership and operations team, AMS works with
-              a wide range of dedicated tutors across different academic
-              disciplines. Together, they bring diverse knowledge,
-              teaching experience and a shared passion for helping
-              learners achieve academic excellence.
-            </p>
-
-          </div>
-        </section>
-
-        <StatementStrip />
-
-        {/* PAGE 04 — GET IN TOUCH */}
-        <section className="contact-section" id="contact">
-
-          <span className="section-label">04 — GET IN TOUCH</span>
-
-          <h2>
-            Your academic journey
-            <br />
-            starts <span>here.</span>
-          </h2>
-
-          <p>
-            Have a question or ready to get started?
-            We'd love to hear from you.
-          </p>
-
-          <div className="contact-options-wrapper">
-
-            <details className="contact-dropdown">
-
-              <summary className="primary-button">
-                Get in Touch
-                <span className="contact-plus">＋</span>
-              </summary>
-
-              <div className="contact-options">
-
-                {/* EMAIL */}
-                <a href="mailto:amalgamatedmindsofsceince@gmaiil.com">
-
-                  <span className="contact-option-number">01</span>
-
-                  <span>
-                    <strong>Email Us</strong>
-                    <small>Send us an email</small>
-                  </span>
-
-                  <ArrowIcon className="contact-arrow" />
-
-                </a>
-
-                {/* WHATSAPP */}
-                <a
-                  href="https://wa.me/27683133007"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-
-                  <span className="contact-option-number">02</span>
-
-                  <span>
-                    <strong>WhatsApp Us</strong>
-                    <small>Chat with our team</small>
-                  </span>
-
-                  <ArrowIcon className="contact-arrow" />
-
-                </a>
-
-                {/* CALL */}
-                <a href="tel:+27683133007">
-
-                  <span className="contact-option-number">03</span>
-
-                  <span>
-                    <strong>Call Us</strong>
-                    <small>Speak to our team</small>
-                  </span>
-
-                  <ArrowIcon className="contact-arrow" />
-
-                </a>
-
-              </div>
-            </details>
-
-          </div>
-        </section>
-
-      </main>
-
-      {/* FOOTER */}
-      <footer className="footer">
-
-        <a href="#home" className="logo footer-logo">
-          <img
-            src="/ams-logo.png"
-            alt="Amalgamated Minds of Science"
-            className="logo-image"
-          />
-
-          <span className="logo-name">
-            AMALGAMATED MINDS OF SCIENCE
-          </span>
-        </a>
-
-        <p>Empowering minds. Building futures.</p>
-
-        <span>
-          © {new Date().getFullYear()} AMS. All rights reserved.
-        </span>
-
-      </footer>
-
-    </div>
+    <BrowserRouter>
+      <div className="website">
+        <Navbar />
+
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/programmes" element={<Programmes />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/beyond-academics" element={<BeyondAcademics />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+
+        <Footer />
+      </div>
+    </BrowserRouter>
   )
 }
 
