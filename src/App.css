@@ -45,7 +45,9 @@ a {
   touch-action: manipulation;
 }
 
-/* NAVIGATION */
+/* =========================================
+   NAVIGATION — HAMBURGER MENU
+========================================= */
 
 .navbar {
   min-height: 88px;
@@ -53,6 +55,8 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  position: relative;
+  z-index: 1000;
   gap: 18px;
   background: #FFFFFF !important;
   color: var(--ams-deep) !important;
@@ -108,36 +112,126 @@ a {
   white-space: nowrap;
 }
 
+/* HAMBURGER BUTTON */
+
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 32px;
+  height: 23px;
+  padding: 1px 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 1002;
+  flex-shrink: 0;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--ams-deep);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* HAMBURGER TO CLOSE ICON */
+
+.menu-toggle.active span:first-child {
+  transform: translateY(9.5px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:last-child {
+  transform: translateY(-9.5px) rotate(-45deg);
+}
+
+/* DROPDOWN MENU */
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 25px;
+  position: absolute;
+  top: 100%;
+  right: 5%;
+  width: 340px;
+  max-width: 90vw;
+  padding: 30px;
+  background: #FFFFFF;
+  border: 1px solid #EAF3F3;
+  box-shadow: 0 15px 40px rgba(8, 71, 76, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s ease;
+}
+
+.nav-menu.nav-menu-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* NAVIGATION LINKS */
+
 .nav-links {
   display: flex;
-  align-items: center;
-  gap: 20px;
-  font-size: 12px;
-  white-space: nowrap;
-  color: #56635e;
-  flex-shrink: 1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  font-size: 13px;
+  color: var(--ams-deep);
 }
 
 .nav-links a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 0;
   color: var(--ams-deep) !important;
-  transition: color 0.2s;
+  border-bottom: 1px solid #EAF3F3;
+  transition: color 0.2s, padding-left 0.2s;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active-link {
   color: var(--ams-teal) !important;
+  padding-left: 7px;
 }
+
+.nav-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 12px;
+  color: #8BAFA0;
+}
+
+/* ENQUIRE NOW BUTTON */
 
 .nav-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  width: 100%;
   background: var(--ams-deep) !important;
   color: white !important;
-  padding: 12px 16px;
-  font-size: 11px;
+  padding: 15px 16px;
+  font-size: 12px;
   white-space: nowrap;
-  flex-shrink: 0;
   transition: background 0.2s;
 }
 
@@ -179,7 +273,9 @@ a {
   transform: translate(3px, -3px);
 }
 
-/* HERO */
+/* =========================================
+   HERO
+========================================= */
 
 .hero {
   background: var(--ams-deep);
@@ -331,7 +427,9 @@ a {
   margin-top: 5px;
 }
 
-/* INTRO / STATEMENT STRIP */
+/* =========================================
+   INTRO / STATEMENT STRIP
+========================================= */
 
 .intro-strip {
   min-height: 75px;
@@ -360,7 +458,9 @@ a {
   color: #60736a;
 }
 
-/* PAGE 01 — ABOUT AMS */
+/* =========================================
+   PAGE 01 — ABOUT AMS
+========================================= */
 
 .about-section {
   padding: 115px 10%;
@@ -423,7 +523,9 @@ a {
   color: #A6CBB7;
 }
 
-/* PAGE 02 — WHAT WE OFFER */
+/* =========================================
+   PAGE 02 — WHAT WE OFFER
+========================================= */
 
 .subjects-section {
   background: var(--ams-deep);
@@ -597,7 +699,9 @@ a {
   min-height: 35px;
 }
 
-/* PAGE 03 — LEADERSHIP & OPERATIONS */
+/* =========================================
+   PAGE 03 — LEADERSHIP & OPERATIONS
+========================================= */
 
 .team-section {
   padding: 110px 10%;
@@ -726,7 +830,9 @@ a {
   line-height: 1.9;
 }
 
-/* PAGE 04 — CONTACT */
+/* =========================================
+   PAGE 04 — CONTACT
+========================================= */
 
 .contact-section {
   padding: 110px 20px;
@@ -871,7 +977,9 @@ a {
   color: var(--ams-teal);
 }
 
-/* FOOTER — MATCHES HEADER */
+/* =========================================
+   FOOTER — MATCHES HEADER
+========================================= */
 
 .footer {
   position: relative;
@@ -925,15 +1033,14 @@ a {
   line-height: 1.7;
 }
 
-/* RESPONSIVE — TABLET */
+/* =========================================
+   RESPONSIVE — TABLET
+========================================= */
 
 @media (max-width: 850px) {
+
   .navbar {
     padding: 20px 5%;
-  }
-
-  .nav-links {
-    gap: 15px;
   }
 
   .hero {
@@ -964,14 +1071,17 @@ a {
   }
 }
 
-/* RESPONSIVE — MOBILE */
+/* =========================================
+   RESPONSIVE — MOBILE
+========================================= */
 
 @media (max-width: 550px) {
+
   .navbar {
-    min-height: auto;
+    min-height: 76px;
     padding: 17px 6%;
-    flex-wrap: wrap;
-    gap: 16px;
+    flex-wrap: nowrap;
+    gap: 12px;
   }
 
   .navbar .logo {
@@ -989,23 +1099,30 @@ a {
     max-width: 155px;
   }
 
+  .menu-toggle {
+    width: 29px;
+    height: 21px;
+  }
+
+  .nav-menu {
+    right: 6%;
+    width: 320px;
+    max-width: 88vw;
+    padding: 25px;
+  }
+
   .nav-links {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 11px;
+    font-size: 12px;
+  }
+
+  .nav-links a {
+    padding: 16px 0;
   }
 
   .nav-button {
-    padding: 11px 13px;
-    font-size: 10px;
+    padding: 13px;
+    font-size: 11px;
     gap: 7px;
-  }
-
-  .button-arrow {
-    width: 14px;
-    height: 14px;
   }
 
   .hero {
@@ -1233,16 +1350,21 @@ a {
   }
 }
 
-/* SMALL PHONES */
+/* =========================================
+   SMALL PHONES
+========================================= */
 
 @media (max-width: 360px) {
+
   .navbar .logo-name {
     max-width: 125px;
     font-size: 9px;
   }
 
-  .nav-links {
-    font-size: 10px;
+  .nav-menu {
+    right: 5%;
+    width: 90%;
+    padding: 22px;
   }
 
   .nav-button {
@@ -1262,9 +1384,12 @@ a {
   }
 }
 
-/* REDUCE MOTION FOR USERS WHO PREFER IT */
+/* =========================================
+   REDUCE MOTION FOR USERS WHO PREFER IT
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

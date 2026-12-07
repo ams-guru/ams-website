@@ -1,6 +1,7 @@
 
+import { useState } from 'react'
 import './App.css'
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom'
 
 const subjects = [
   {
@@ -62,9 +63,22 @@ function ArrowIcon({ className = '' }) {
 }
 
 function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const location = useLocation()
+
+  const closeMenu = () => setMenuOpen(false)
+
+  const navigation = [
+    { number: '01', label: 'Home', path: '/' },
+    { number: '02', label: 'About AMS', path: '/about' },
+    { number: '03', label: 'Our Programmes', path: '/programmes' },
+    { number: '04', label: 'Beyond Academics', path: '/beyond-academics' },
+    { number: '05', label: 'Get in Touch', path: '/contact' },
+  ]
+
   return (
-    <nav className="navbar">
-      <Link to="/" className="logo">
+    <nav className={`navbar ${menuOpen ? 'menu-is-open' : ''}`}>
+      <Link to="/" className="logo" onClick={closeMenu}>
         <img
           src="/ams-logo.png"
           alt="Amalgamated Minds of Science"
@@ -75,18 +89,42 @@ function Navbar() {
         </span>
       </Link>
 
-      <div className="nav-links">
-        <Link to="/">Home</Link>
-        <Link to="/programmes">Our Programmes</Link>
-        <Link to="/about">About AMS</Link>
-        <Link to="/beyond-academics">Beyond Academics</Link>
-        <Link to="/contact">Contact Us</Link>
-      </div>
+      <button
+        type="button"
+        className={`menu-toggle ${menuOpen ? 'active' : ''}`}
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        aria-expanded={menuOpen}
+        aria-controls="main-navigation"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-      <Link to="/contact" className="nav-button">
-        Enquire Now
-        <ArrowIcon className="button-arrow" />
-      </Link>
+      <div
+        className={`nav-menu ${menuOpen ? 'nav-menu-open' : ''}`}
+        id="main-navigation"
+      >
+        <div className="nav-links">
+          {navigation.map((item) => (
+            <Link
+              key={item.number}
+              to={item.path}
+              onClick={closeMenu}
+              className={location.pathname === item.path ? 'active-link' : ''}
+            >
+              <span className="nav-number">{item.number}</span>
+              {item.label}
+            </Link>
+          ))}
+        </div>
+
+        <Link to="/contact" className="nav-button" onClick={closeMenu}>
+          Enquire Now
+          <ArrowIcon className="button-arrow" />
+        </Link>
+      </div>
     </nav>
   )
 }
